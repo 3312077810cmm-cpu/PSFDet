@@ -1,0 +1,43 @@
+task: detection
+
+evaluator:
+  type: CocoEvaluator
+  iou_types: ['bbox', ]
+
+num_classes: 3
+class_names: ['car', 'person', 'bicycle']
+
+train_dataloader:
+  type: DataLoader
+  dataset:
+    type: FLIRDualDetection
+    img_folder: datasets/FLIR/JPEGImages
+    ann_folder: datasets/FLIR/Annotations
+    pair_list: datasets/FLIR/align_train.txt
+    class_names: ['car', 'person', 'bicycle']
+    transforms:
+      type: DualCompose
+      ops: ~
+  shuffle: True
+  num_workers: 4
+  drop_last: True
+  collate_fn:
+    type: DualBatchImageCollateFunction
+
+
+val_dataloader:
+  type: DataLoader
+  dataset:
+    type: FLIRDualDetection
+    img_folder: datasets/FLIR/JPEGImages
+    ann_folder: datasets/FLIR/Annotations
+    pair_list: datasets/FLIR/align_validation.txt
+    class_names: ['car', 'person', 'bicycle']
+    transforms:
+      type: DualCompose
+      ops: ~
+  shuffle: False
+  num_workers: 4
+  drop_last: False
+  collate_fn:
+    type: DualBatchImageCollateFunction

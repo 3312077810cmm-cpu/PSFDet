@@ -1,0 +1,43 @@
+task: detection
+
+evaluator:
+  type: CocoEvaluator
+  iou_types: ['bbox', ]
+
+num_classes: 5
+class_names: ['car', 'truck', 'bus', 'van', 'freight_car']
+
+train_dataloader:
+  type: DataLoader
+  dataset:
+    type: DroneVehicleDualDetection
+    img_folder: datasets/DroneVehicle/train/trainimg/
+    ir_folder: datasets/DroneVehicle/train/trainimgr/
+    ann_folder: datasets/DroneVehicle/train/trainlabel/
+    class_names: ['car', 'truck', 'bus', 'van', 'freight_car']
+    transforms:
+      type: DualCompose
+      ops: ~
+  shuffle: True
+  num_workers: 4
+  drop_last: True
+  collate_fn:
+    type: DualBatchImageCollateFunction
+
+
+val_dataloader:
+  type: DataLoader
+  dataset:
+    type: DroneVehicleDualDetection
+    img_folder: datasets/DroneVehicle/val/valimg/
+    ir_folder: datasets/DroneVehicle/val/valimgr/
+    ann_folder: datasets/DroneVehicle/val/vallabel/
+    class_names: ['car', 'truck', 'bus', 'van', 'freight_car']
+    transforms:
+      type: DualCompose
+      ops: ~
+  shuffle: False
+  num_workers: 4
+  drop_last: False
+  collate_fn:
+    type: DualBatchImageCollateFunction

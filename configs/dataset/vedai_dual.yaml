@@ -1,0 +1,43 @@
+task: detection
+
+evaluator:
+  type: CocoEvaluator
+  iou_types: ['bbox', ]
+
+num_classes: 8
+class_names: ['car', 'truck', 'pickup', 'tractor', 'camping_car', 'van', 'boat', 'others']
+
+train_dataloader:
+  type: DataLoader
+  dataset:
+    type: VEDAIDualDetection
+    img_folder: datasets/vedai_dataset/rgb/images/train/
+    ir_folder: datasets/vedai_dataset/ir/images/train/
+    ann_folder: datasets/vedai_dataset/rgb/labels/train/
+    class_names: ['car', 'truck', 'pickup', 'tractor', 'camping_car', 'van', 'boat', 'others']
+    transforms:
+      type: DualCompose
+      ops: ~
+  shuffle: True
+  num_workers: 4
+  drop_last: True
+  collate_fn:
+    type: DualBatchImageCollateFunction
+
+
+val_dataloader:
+  type: DataLoader
+  dataset:
+    type: VEDAIDualDetection
+    img_folder: datasets/vedai_dataset/rgb/images/val/
+    ir_folder: datasets/vedai_dataset/ir/images/val/
+    ann_folder: datasets/vedai_dataset/rgb/labels/val/
+    class_names: ['car', 'truck', 'pickup', 'tractor', 'camping_car', 'van', 'boat', 'others']
+    transforms:
+      type: DualCompose
+      ops: ~
+  shuffle: False
+  num_workers: 4
+  drop_last: False
+  collate_fn:
+    type: DualBatchImageCollateFunction
